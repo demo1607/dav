@@ -1,0 +1,46 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "Name": ["A", "B", "C", "D"],
+    "Age": [25, 27, 30, 28],
+    "Salary": [50000, 60000, 70000, 55000]
+}
+
+df = pd.DataFrame(data)
+
+# Display dataset
+print("Dataset:\n", df)
+
+# 1. Bar Chart
+plt.figure()
+plt.bar(df['Name'], df['Salary'])
+plt.title("Salary Comparison")
+plt.xlabel("Name")
+plt.ylabel("Salary")
+plt.show()
+
+# 2. Line Chart
+plt.figure()
+plt.plot(df['Name'], df['Age'], marker='o')
+plt.title("Age Trend")
+plt.xlabel("Name")
+plt.ylabel("Age")
+plt.show()
+
+# 3. Histogram
+plt.figure()
+plt.hist(df['Age'], bins=5)
+plt.title("Age Distribution")
+plt.xlabel("Age")
+plt.ylabel("Frequency")
+plt.show()
+
+# 4. Scatter Plot
+plt.figure()
+plt.scatter(df['Age'], df['Salary'])
+plt.title("Age vs Salary")
+plt.xlabel("Age")
+plt.ylabel("Salary")
+plt.show()

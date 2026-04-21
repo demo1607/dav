@@ -1,0 +1,41 @@
+!pip install rpy2
+
+%load_ext rpy2.ipython
+
+%%R
+# Install package (only first time)
+install.packages("ggplot2")
+
+# Load library
+library(ggplot2)
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+Name <- c("A", "B", "C", "D")
+Age <- c(25, 27, 30, 28)
+Salary <- c(50000, 60000, 70000, 55000)
+
+df <- data.frame(Name, Age, Salary)
+
+# Display dataset
+print(df)
+
+# 1. Bar Plot
+ggplot(df, aes(x=Name, y=Salary)) +
+  geom_bar(stat="identity", fill="blue") +
+  ggtitle("Salary Comparison")
+
+# 2. Line Plot
+ggplot(df, aes(x=Name, y=Age, group=1)) +
+  geom_line(color="red") +
+  geom_point() +
+  ggtitle("Age Trend")
+
+# 3. Histogram
+ggplot(df, aes(x=Age)) +
+  geom_histogram(binwidth=2, fill="green", color="black") +
+  ggtitle("Age Distribution")
+
+# 4. Scatter Plot
+ggplot(df, aes(x=Age, y=Salary)) +
+  geom_point(color="purple", size=3) +
+  ggtitle("Age vs Salary")

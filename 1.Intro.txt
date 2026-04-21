@@ -1,0 +1,36 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "Name": ["A", "B", "C", "D"],
+    "Age": [25, 27, 30, 28],
+    "Salary": [50000, 60000, 70000, 55000]
+}
+
+df = pd.DataFrame(data)
+
+# Display dataset
+print("Dataset:\n", df)
+
+# Info
+print("\nInfo:")
+print(df.info())
+
+# Statistics
+print("\nStatistics:")
+print(df.describe())
+
+# NumPy example
+arr = np.array(df['Age'])
+print("\nNumPy Mean Age:", np.mean(arr))
+
+# Missing values
+print("\nMissing Values:\n", df.isnull().sum())
+
+# Visualization
+sns.histplot(df['Age'])
+plt.title("Age Distribution")
+plt.show()

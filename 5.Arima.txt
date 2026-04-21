@@ -1,0 +1,42 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from statsmodels.tsa.arima.model import ARIMA
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "Date": ["2023-01-01", "2023-02-01", "2023-03-01", "2023-04-01", "2023-05-01"],
+    "Sales": [200, 250, 300, 280, 320]
+}
+
+df = pd.DataFrame(data)
+
+# Convert Date column
+df['Date'] = pd.to_datetime(df['Date'])
+df.set_index('Date', inplace=True)
+
+print("Dataset:\n", df)
+
+# Plot original data
+plt.figure()
+plt.plot(df.index, df['Sales'], marker='o')
+plt.title("Original Time Series")
+plt.show()
+
+# 🔴 CHANGE COLUMN NAME IF DIFFERENT
+model = ARIMA(df['Sales'], order=(1,1,1))   # (p,d,q)
+
+# Train model
+model_fit = model.fit()
+
+# Forecast next 3 values
+forecast = model_fit.forecast(steps=3)
+
+print("\nForecasted Values:\n", forecast)
+
+# Plot forecast
+plt.figure()
+plt.plot(df.index, df['Sales'], label='Original')
+plt.plot(forecast.index, forecast, label='Forecast', color='red')
+plt.legend()
+plt.title("ARIMA Forecast")
+plt.show()

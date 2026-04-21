@@ -1,0 +1,39 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "Date": ["2023-01-01", "2023-02-01", "2023-03-01", "2023-04-01", "2023-05-01"],
+    "Sales": [200, 250, 300, 280, 320]
+}
+
+df = pd.DataFrame(data)
+
+# Convert Date column to datetime
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Set Date as index
+df.set_index('Date', inplace=True)
+
+print("Dataset:\n", df)
+
+# Plot time series
+plt.figure()
+plt.plot(df.index, df['Sales'], marker='o')
+plt.title("Time Series Analysis")
+plt.xlabel("Date")
+plt.ylabel("Sales")
+plt.grid()
+plt.show()
+
+# Simple Moving Average (Trend)
+df['Moving_Avg'] = df['Sales'].rolling(window=2).mean()
+
+print("\nWith Moving Average:\n", df)
+
+# Plot with trend
+plt.figure()
+plt.plot(df.index, df['Sales'], label='Original')
+plt.plot(df.index, df['Moving_Avg'], label='Moving Avg', linestyle='--')
+plt.legend()
+plt.show()

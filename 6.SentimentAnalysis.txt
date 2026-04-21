@@ -1,0 +1,32 @@
+import pandas as pd
+from textblob import TextBlob
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "Text": [
+        "I love this product",
+        "This is very bad",
+        "Amazing experience",
+        "Not good at all",
+        "Very happy with service"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+print("Dataset:\n", df)
+
+# Function to get sentiment
+def get_sentiment(text):
+    analysis = TextBlob(text)
+    if analysis.sentiment.polarity > 0:
+        return "Positive"
+    elif analysis.sentiment.polarity == 0:
+        return "Neutral"
+    else:
+        return "Negative"
+
+# Apply sentiment analysis
+df['Sentiment'] = df['Text'].apply(get_sentiment)
+
+print("\nResult:\n", df)

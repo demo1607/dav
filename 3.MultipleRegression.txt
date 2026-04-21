@@ -1,0 +1,37 @@
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# 🔴 REPLACE THIS DATASET WITH YOUR EXAM DATA
+data = {
+    "X1": [1, 2, 3, 4, 5],     # Feature 1
+    "X2": [2, 1, 3, 5, 4],     # Feature 2
+    "Y":  [5, 6, 7, 10, 9]     # Target variable
+}
+
+df = pd.DataFrame(data)
+
+print("Dataset:\n", df)
+
+# 🔴 CHANGE COLUMN NAMES BASED ON YOUR DATASET
+X = df[['X1', 'X2']]   # multiple inputs
+y = df['Y']            # output
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Create model
+model = LinearRegression()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Predict
+predictions = model.predict(X_test)
+
+print("\nPredicted values:", predictions)
+
+# Model coefficients
+print("\nCoefficients:", model.coef_)
+print("Intercept:", model.intercept_)
